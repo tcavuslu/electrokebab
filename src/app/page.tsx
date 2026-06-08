@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EventsList } from "@/components/EventsList";
 import { client } from "@/sanity/client";
+import { dataset } from "@/sanity/env";
 import { EVENTS_QUERY, type Event } from "@/sanity/queries";
 
 export const revalidate = 30;
@@ -33,7 +34,7 @@ export default async function HomePage() {
           <p className="mt-2 text-zinc-400">
             These events are loaded from your Sanity dataset{" "}
             <code className="rounded bg-zinc-800 px-1.5 py-0.5 text-sm text-amber-400">
-              electrokebab
+              {dataset}
             </code>
             . Edit them in the admin panel.
           </p>

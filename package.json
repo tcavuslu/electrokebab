@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "studio": "sanity dev --port 3333",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

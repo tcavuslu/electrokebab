@@ -78,6 +78,8 @@ Edit `.env.local`:
 NEXT_PUBLIC_SANITY_PROJECT_ID=paste_your_project_id_here
 NEXT_PUBLIC_SANITY_DATASET=electrokebab
 NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01
+SANITY_ORGANIZATION_ID=paste_your_organization_id_here
+SANITY_STUDIO_URL=http://localhost:3333
 ```
 
 > **Dataset name:** You said your dataset is `electrokebab`. If Sanity created `production` instead, check **Datasets** tab in sanity.io/manage and use that exact name.
@@ -101,8 +103,10 @@ Sanity blocks unknown websites from accessing your data. Add localhost:
 
 1. [sanity.io/manage](https://www.sanity.io/manage) → **electrokebab**
 2. **API** → **CORS origins** → **Add CORS origin**
-3. URL: `http://localhost:3000`
-4. Check **Allow credentials**
+3. Add both origins (if you use them):
+   - `http://localhost:3000` (Next.js site + embedded `/studio`)
+   - `http://localhost:3333` (standalone Studio via `npm run studio`)
+4. Check **Allow credentials** for each
 5. Save
 
 ---

@@ -1,3 +1,8 @@
+export type SanityImage = {
+  asset?: { _ref: string };
+  alt?: string;
+};
+
 export type Event = {
   _id: string;
   title: string;
@@ -6,6 +11,7 @@ export type Event = {
   city?: string;
   ticketUrl?: string;
   description?: string;
+  image?: SanityImage;
 };
 
 export const EVENTS_QUERY = `*[_type == "event"] | order(date asc) {
@@ -15,5 +21,9 @@ export const EVENTS_QUERY = `*[_type == "event"] | order(date asc) {
   venue,
   city,
   ticketUrl,
-  description
+  description,
+  image {
+    asset,
+    alt
+  }
 }`;

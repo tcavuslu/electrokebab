@@ -20,6 +20,22 @@ export const event = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "image",
+      title: "Event Image",
+      type: "image",
+      options: {
+        hotspot: true, // lets editors crop/focus the image
+      },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alt text",
+          type: "string",
+          description: "Describe the image for accessibility",
+        }),
+      ],
+    }),
+    defineField({
       name: "date",
       title: "Date & Time",
       type: "datetime",

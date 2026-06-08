@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Event } from "@/sanity/queries";
+import Image from "next/image";
+import { urlFor } from "@/sanity/image";
 
 function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString("en-GB", {
@@ -37,6 +39,15 @@ export function EventsList({ events }: { events: Event[] }) {
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
+            {event.image?.asset && (
+              <Image
+                src={urlFor(event.image).width(800).height(450).url()}
+                alt={event.image.alt ?? event.title}
+                width={800}
+                height={450}
+                className="mb-4 w-full rounded-lg object-cover"
+              />
+              )}              
               <h3 className="text-xl font-semibold text-white">{event.title}</h3>
               <p className="mt-1 text-sm text-amber-400">{formatDate(event.date)}</p>
               {(event.venue || event.city) && (

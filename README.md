@@ -20,5 +20,6 @@ npm run dev
 | Setting | Value |
 |---------|-------|
 | Project | electrokebab |
-| Dataset | electrokebab |
+| Dataset | production |
+| Env file | `.env.local` (gitignored — copy from `.env.example`) |
 | CMS fields | `sanity/schemaTypes/event.ts` |
