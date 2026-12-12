@@ -508,40 +508,6 @@ body::after {
   .stage--flip .stage__media { order: 0; }
 }
 
-/* shows from Sanity */
-.shows { margin-top: clamp(4rem, 8vw, 6rem); }
-.shows .display { margin-bottom: 1.5rem; }
-.events { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
-.event {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  padding: 1rem 1.2rem;
-  border: 1.5px solid var(--ink-3);
-  border-radius: var(--radius);
-  background: var(--ink);
-  transition: border-color 0.3s;
-}
-.event:hover { border-color: var(--saffron); }
-.event__date {
-  display: grid;
-  place-items: center;
-  min-width: 64px;
-  padding: 0.5rem;
-  border-radius: 12px;
-  background: var(--pomegranate);
-  font-family: var(--font-display);
-  line-height: 1;
-  text-transform: uppercase;
-}
-.event__date span:first-child { font-size: 1.7rem; }
-.event__date span:last-child { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; }
-.event__img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
-.event__body { flex: 1; }
-.event__cat { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--turquoise); }
-.event__title { font-weight: 700; font-size: 1.15rem; }
-.event__where, .event__desc { color: var(--cream-dim); font-size: 0.95rem; }
-
 /* ───────────────────────── Watch ───────────────────────── */
 .watch__head {
   display: flex;

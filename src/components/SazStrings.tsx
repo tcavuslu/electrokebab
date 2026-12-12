@@ -4,16 +4,16 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Pluckable saz strings.
- * Move the pointer (or swipe) across the strings: each one bends with the
- * pointer, snaps free and vibrates. With sound on, every pluck plays a
- * Karplus–Strong string tone tuned to a Hicaz-flavoured saz scale.
+ * Move the pointer across the strings (or tap them): each one bends with the
+ * pointer, snaps free and vibrates. With sound on, every pluck plays a real
+ * electric saz note.
  *
  * 7 strings grouped 2 · 2 · 3 like the courses of a bağlama.
  */
 
 type Str = {
   y: number; // rest position (px)
-  freq: number; // Hz for audio
+  note: number; // index into NOTES
   color: string;
   thick: number;
   // dynamic state
@@ -26,8 +26,26 @@ type Str = {
   omega: number; // visual vibration speed
 };
 
-// Hicaz-ish notes (D Hicaz: D Eb F# G A Bb C) spread low → high
-const NOTES = [146.83, 155.56, 185.0, 196.0, 220.0, 233.08, 261.63];
+/**
+ * Real electric saz plucks (public/audio). Each string plays one of three
+ * recorded notes, pitched up a few semitones where needed.
+ * Scale: Bb minor / Kürdi — Bb C# Eb F F# Ab Bb (low → high).
+ */
+const SAMPLES = {
+  as3: "/audio/saz-as3.mp3",
+  ds4: "/audio/saz-ds4.mp3",
+  fs4: "/audio/saz-fs4.mp3",
+} as const;
+type SampleKey = keyof typeof SAMPLES;
+const NOTES: { sample: SampleKey; semitones: number }[] = [
+  { sample: "as3", semitones: 0 }, // Bb3
+  { sample: "as3", semitones: 3 }, // C#4
+  { sample: "ds4", semitones: 0 }, // Eb4
+  { sample: "ds4", semitones: 2 }, // F4
+  { sample: "fs4", semitones: 0 }, // F#4
+  { sample: "fs4", semitones: 2 }, // Ab4
+  { sample: "fs4", semitones: 4 }, // Bb4
+];
 const COLORS = ["#f5a623", "#f5a623", "#f4e6cc", "#f4e6cc", "#19b5a5", "#19b5a5", "#19b5a5"];
 // group gaps: 2 · 2 · 3 courses
 const LAYOUT = [0, 0.7, 2.2, 2.9, 4.4, 5.1, 5.8];
@@ -37,6 +55,7 @@ export function SazStrings({ className = "" }: { className?: string }) {
   const [soundOn, setSoundOn] = useState(false);
   const soundRef = useRef(false);
   const audioRef = useRef<AudioContext | null>(null);
+  const buffersRef = useRef<Partial<Record<SampleKey, AudioBuffer>>>({});
 
   useEffect(() => {
     soundRef.current = soundOn;
@@ -70,7 +89,7 @@ export function SazStrings({ className = "" }: { className?: string }) {
       const usable = H * 0.68;
       strings = LAYOUT.map((l, i) => ({
         y: top + (l / span) * usable,
-        freq: NOTES[i],
+        note: i,
         color: COLORS[i],
         thick: 2.6 - i * 0.22,
         grabbed: false,
@@ -83,38 +102,20 @@ export function SazStrings({ className = "" }: { className?: string }) {
       }));
     };
 
-    const pluckSound = (freq: number, strength: number) => {
+    const pluckSound = (note: number, strength: number) => {
       if (!soundRef.current) return;
       const ac = audioRef.current;
+      const buffers = buffersRef.current;
       if (!ac || ac.state !== "running") return;
-      // Karplus–Strong: noise burst through a delay line with averaging
-      const sr = ac.sampleRate;
-      const dur = 2.2;
-      const len = Math.floor(sr * dur);
-      const buf = ac.createBuffer(1, len, sr);
-      const out = buf.getChannelData(0);
-      const period = Math.max(2, Math.round(sr / freq));
-      const ring = new Float32Array(period);
-      for (let i = 0; i < period; i++) ring[i] = Math.random() * 2 - 1;
-      let idx = 0;
-      const decay = 0.996; // saz-like: bright, fairly long ring
-      for (let i = 0; i < len; i++) {
-        const next = (idx + 1) % period;
-        const v = ring[idx];
-        out[i] = v;
-        ring[idx] = decay * 0.5 * (v + ring[next]);
-        idx = next;
-      }
+      const { sample, semitones } = NOTES[note];
+      const buf = buffers[sample];
+      if (!buf) return;
       const src = ac.createBufferSource();
       src.buffer = buf;
-      // a little metallic buzz (saz strings are steel) via a peaking filter
-      const peak = ac.createBiquadFilter();
-      peak.type = "peaking";
-      peak.frequency.value = 2400;
-      peak.gain.value = 6;
+      src.playbackRate.value = Math.pow(2, semitones / 12) * (1 + (Math.random() - 0.5) * 0.004);
       const gain = ac.createGain();
-      gain.gain.value = 0.18 * Math.min(1, 0.4 + strength);
-      src.connect(peak).connect(gain).connect(ac.destination);
+      gain.gain.value = 0.35 + 0.55 * Math.min(1, strength);
+      src.connect(gain).connect(ac.destination);
       src.start();
     };
 
@@ -122,7 +123,7 @@ export function SazStrings({ className = "" }: { className?: string }) {
       s.grabbed = false;
       s.amp = Math.max(Math.abs(s.disp), 6) * (reduceMotion ? 0 : 1);
       s.phase = s.disp >= 0 ? Math.PI / 2 : -Math.PI / 2;
-      pluckSound(s.freq, strength);
+      pluckSound(s.note, strength);
     };
 
     const step = () => {
@@ -254,7 +255,20 @@ export function SazStrings({ className = "" }: { className?: string }) {
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       audioRef.current = new AC();
     }
-    if (audioRef.current.state === "suspended") await audioRef.current.resume();
+    const ac = audioRef.current;
+    if (ac.state === "suspended") await ac.resume();
+    if (Object.keys(buffersRef.current).length === 0) {
+      await Promise.all(
+        (Object.keys(SAMPLES) as SampleKey[]).map(async (k) => {
+          try {
+            const res = await fetch(SAMPLES[k]);
+            buffersRef.current[k] = await ac.decodeAudioData(await res.arrayBuffer());
+          } catch (err) {
+            console.error("[saz] could not load sample", k, err);
+          }
+        })
+      );
+    }
     setSoundOn((v) => !v);
   };
 

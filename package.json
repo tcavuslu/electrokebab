@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "studio": "sanity dev --port 3333",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -13,13 +12,9 @@
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/dm-mono": "^5.3.1",
     "@fontsource/fascinate": "^5.3.1",
-    "@sanity/image-url": "^1.1.0",
-    "@sanity/vision": "^3.92.0",
     "next": "^15.3.3",
-    "next-sanity": "^9.12.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sanity": "^3.92.0"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",

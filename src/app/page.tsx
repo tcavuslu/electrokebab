@@ -1,16 +1,9 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { SazStrings } from "@/components/SazStrings";
-import { EventsList } from "@/components/EventsList";
 import { Marquee, RollLink, SectionLabel, Star, Sticker } from "@/components/ui";
-import { safeFetch } from "@/sanity/client";
-import { EVENTS_QUERY, type Event } from "@/sanity/queries";
 
-export const revalidate = 60;
-
-export default async function HomePage() {
-  const events = await safeFetch<Event[]>(EVENTS_QUERY, []);
-  const upcoming = events.filter((e) => new Date(e.date) >= new Date(Date.now() - 864e5));
+export default function HomePage() {
 
   return (
     <>
@@ -131,12 +124,6 @@ export default async function HomePage() {
               ))}
             </div>
 
-            {upcoming.length > 0 && (
-              <div className="shows" id="shows">
-                <h3 className="display display--sm">Upcoming shows</h3>
-                <EventsList events={upcoming} />
-              </div>
-            )}
           </div>
         </section>
 

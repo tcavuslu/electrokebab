@@ -5,7 +5,7 @@
  *
  *  Photos:
  *   • Put image files in /public/images/ and reference them as "/images/file.jpg"
- *   • Remote URLs also work (cdn.sanity.io and i.ytimg.com are allowed in next.config.ts)
+ *   • Remote URLs also work (i.ytimg.com is allowed in next.config.ts)
  *
  *  Photos marked TEMP are frames from his YouTube videos, used until the
  *  festival / theatre photos from Google Drive are added.
