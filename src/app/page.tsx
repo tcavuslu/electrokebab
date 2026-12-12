@@ -12,9 +12,9 @@ export default function HomePage() {
       <main id="top">
         {/* ───────────── HERO ───────────── */}
         <section className="hero">
-          <h1 className="display hero__title">
-            <span className="hero__line">Electro</span>
-            <span className="hero__line hero__line--2">Kebab</span>
+          <h1 className="hero__title">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo/logo-dark.svg" alt="Electrokebab" className="hero__logo" width={940} height={1060} />
           </h1>
 
           <div className="hero__body">
@@ -254,7 +254,9 @@ function Header() {
   return (
     <header className="header">
       <a href="#top" className="header__logo" aria-label="Electrokebab — back to top">
-        Electrokebab
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo/logo-icon.svg" alt="" width={52} height={54} />
+        <span>Electrokebab</span>
       </a>
       <nav className="header__nav" aria-label="Sections">
         <RollLink href="#about">About</RollLink>
@@ -286,7 +288,10 @@ function Footer() {
     <footer className="footer">
       <Marquee items={["Taste my kebab", "Let's jam", "Taste my kebab", "Electric saz"]} className="marquee--footer" reverse />
       <div className="container footer__row">
-        <span className="footer__logo">Electrokebab</span>
+        <a href="#top" className="footer__logo" aria-label="Electrokebab — back to top">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo/logo-icon.svg" alt="" width={64} height={66} />
+        </a>
         <nav className="footer__links" aria-label="Footer">
           <RollLink href={site.links.youtube} external>
             YouTube

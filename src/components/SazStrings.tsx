@@ -46,7 +46,7 @@ const NOTES: { sample: SampleKey; semitones: number }[] = [
   { sample: "fs4", semitones: 2 }, // Ab4
   { sample: "fs4", semitones: 4 }, // Bb4
 ];
-const COLORS = ["#f5a623", "#f5a623", "#f4e6cc", "#f4e6cc", "#19b5a5", "#19b5a5", "#19b5a5"];
+const COLORS = ["#f1a629", "#f1a629", "#f5ebdc", "#f5ebdc", "#4aa89a", "#4aa89a", "#4aa89a"];
 // group gaps: 2 · 2 · 3 courses
 const LAYOUT = [0, 0.7, 2.2, 2.9, 4.4, 5.1, 5.8];
 
