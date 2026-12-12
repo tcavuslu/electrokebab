@@ -218,20 +218,10 @@ body::after {
 /* ───────────────────────── Hero ───────────────────────── */
 .hero {
   position: relative;
-  padding: clamp(5.5rem, 9vw, 7rem) var(--pad) clamp(3rem, 6vw, 5rem);
+  padding: clamp(6.5rem, 12vw, 9rem) var(--pad) clamp(3rem, 6vw, 5rem);
   max-width: 1440px;
   margin: 0 auto;
   overflow: hidden;
-}
-.hero__badge {
-  display: block;
-  width: clamp(120px, 15vw, 200px);
-  height: auto;
-  margin: 0 auto clamp(-1.6rem, -2vw, -0.8rem);
-  position: relative;
-  z-index: 3;
-  filter: drop-shadow(5px 5px 0 var(--pomegranate));
-  animation: rise 0.9s var(--ease) both;
 }
 .hero__title {
   display: flex;
@@ -244,8 +234,8 @@ body::after {
   z-index: 2;
   pointer-events: none;
 }
-.hero__line { display: block; animation: rise 1s var(--ease) 0.1s both; }
-.hero__line--2 { animation-delay: 0.22s; margin-top: -0.02em; }
+.hero__line { display: block; animation: rise 1s var(--ease) both; }
+.hero__line--2 { animation-delay: 0.12s; margin-top: -0.02em; }
 
 .hero__body {
   position: relative;

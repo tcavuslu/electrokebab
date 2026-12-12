@@ -12,8 +12,6 @@ export default function HomePage() {
       <main id="top">
         {/* ───────────── HERO ───────────── */}
         <section className="hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo/logo-icon.svg" alt="" className="hero__badge" width={940} height={970} />
           <h1 className="display hero__title">
             <span className="hero__line">Electro</span>
             <span className="hero__line hero__line--2">Kebab</span>
