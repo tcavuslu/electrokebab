@@ -20,6 +20,14 @@ export const event = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "category",
+      title: "Type",
+      type: "string",
+      options: {
+        list: ["Festival", "Theatre", "Concert", "Street", "Workshop"],
+      },
+    }),
+    defineField({
       name: "image",
       title: "Event Image",
       type: "image",

@@ -7,6 +7,7 @@ export type Event = {
   _id: string;
   title: string;
   date: string;
+  category?: string;
   venue?: string;
   city?: string;
   ticketUrl?: string;
@@ -18,6 +19,7 @@ export const EVENTS_QUERY = `*[_type == "event"] | order(date asc) {
   _id,
   title,
   date,
+  category,
   venue,
   city,
   ticketUrl,

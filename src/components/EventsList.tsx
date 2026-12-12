@@ -1,79 +1,53 @@
-import Link from "next/link";
-import type { Event } from "@/sanity/queries";
 import Image from "next/image";
+import type { Event } from "@/sanity/queries";
 import { urlFor } from "@/sanity/image";
 
 function formatDate(dateString: string) {
-  return new Date(dateString).toLocaleDateString("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  const d = new Date(dateString);
+  return {
+    day: d.toLocaleDateString("en-GB", { day: "2-digit" }),
+    month: d.toLocaleDateString("en-GB", { month: "short" }),
+    full: d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }),
+  };
 }
 
+/** Shows managed in Sanity Studio (/studio → Event). */
 export function EventsList({ events }: { events: Event[] }) {
-  if (events.length === 0) {
-    return (
-      <div className="rounded-xl border border-dashed border-zinc-600 bg-zinc-900/50 p-8 text-center">
-        <p className="text-lg font-medium text-zinc-200">No events yet</p>
-        <p className="mt-2 text-sm text-zinc-400">
-          Add your first event in{" "}
-          <Link href="/studio" className="text-amber-400 underline hover:text-amber-300">
-            Sanity Studio
-          </Link>
-          , then refresh this page.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <ul className="grid gap-4">
-      {events.map((event) => (
-        <li
-          key={event._id}
-          className="rounded-xl border border-zinc-700 bg-zinc-900 p-6 shadow-lg"
-        >
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-            <div>
+    <ul className="events">
+      {events.map((event) => {
+        const date = formatDate(event.date);
+        return (
+          <li key={event._id} className="event">
+            <time dateTime={event.date} className="event__date" title={date.full}>
+              <span>{date.day}</span>
+              <span>{date.month}</span>
+            </time>
             {event.image?.asset && (
               <Image
-                src={urlFor(event.image).width(800).height(450).url()}
+                src={urlFor(event.image).width(240).height(240).url()}
                 alt={event.image.alt ?? event.title}
-                width={800}
-                height={450}
-                className="mb-4 w-full rounded-lg object-cover"
+                width={120}
+                height={120}
+                className="event__img"
               />
-              )}              
-              <h3 className="text-xl font-semibold text-white">{event.title}</h3>
-              <p className="mt-1 text-sm text-amber-400">{formatDate(event.date)}</p>
+            )}
+            <div className="event__body">
+              {event.category && <p className="event__cat">{event.category}</p>}
+              <h4 className="event__title">{event.title}</h4>
               {(event.venue || event.city) && (
-                <p className="mt-2 text-zinc-300">
-                  {[event.venue, event.city].filter(Boolean).join(", ")}
-                </p>
+                <p className="event__where">{[event.venue, event.city].filter(Boolean).join(", ")}</p>
               )}
-              {event.description && (
-                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                  {event.description}
-                </p>
-              )}
+              {event.description && <p className="event__desc">{event.description}</p>}
             </div>
             {event.ticketUrl && (
-              <a
-                href={event.ticketUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex shrink-0 items-center justify-center rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-amber-400 sm:mt-0"
-              >
-                Get tickets
+              <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer" className="btn btn--ghost btn--sm">
+                Tickets
               </a>
             )}
-          </div>
-        </li>
-      ))}
+          </li>
+        );
+      })}
     </ul>
   );
 }
