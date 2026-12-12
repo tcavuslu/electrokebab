@@ -218,24 +218,34 @@ body::after {
 /* ───────────────────────── Hero ───────────────────────── */
 .hero {
   position: relative;
-  padding: clamp(6.5rem, 12vw, 9rem) var(--pad) clamp(3rem, 6vw, 5rem);
+  padding: clamp(5.5rem, 9vw, 7rem) var(--pad) clamp(3rem, 6vw, 5rem);
   max-width: 1440px;
   margin: 0 auto;
   overflow: hidden;
 }
+.hero__badge {
+  display: block;
+  width: clamp(120px, 15vw, 200px);
+  height: auto;
+  margin: 0 auto clamp(-1.6rem, -2vw, -0.8rem);
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(5px 5px 0 var(--pomegranate));
+  animation: rise 0.9s var(--ease) both;
+}
 .hero__title {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(4.2rem, 17vw, 16rem);
+  line-height: 0.82;
+  text-align: center;
   position: relative;
   z-index: 2;
-  margin: 0;
+  pointer-events: none;
 }
-.hero__logo {
-  width: clamp(240px, 34vw, 440px);
-  height: auto;
-  filter: drop-shadow(6px 6px 0 var(--pomegranate));
-  animation: rise 1s var(--ease) both;
-}
+.hero__line { display: block; animation: rise 1s var(--ease) 0.1s both; }
+.hero__line--2 { animation-delay: 0.22s; margin-top: -0.02em; }
 
 .hero__body {
   position: relative;
@@ -243,7 +253,7 @@ body::after {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 4rem);
   align-items: center;
-  margin-top: clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(-5.5rem, -7vw, -2rem);
 }
 
 .frame {
@@ -303,7 +313,7 @@ body::after {
 .hero__text { color: var(--cream-dim); margin-bottom: 1.8rem; max-width: 34rem; }
 
 @media (max-width: 900px) {
-  .hero__body { grid-template-columns: 1fr; margin-top: 2rem; }
+  .hero__body { grid-template-columns: 1fr; margin-top: 1.5rem; }
   .sticker.hero__sticker { left: auto; right: -14px; top: calc(50vw - 20px); bottom: auto; transform: scale(0.62); }
 }
 
